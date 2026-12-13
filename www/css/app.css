@@ -1,114 +1,126 @@
-
-* {
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+.hero.teal {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(45, 212, 191, 0.55), transparent 34%),
+    linear-gradient(135deg, #004d40 0%, #00796b 55%, #00a99d 100%);
 }
 
-body {
-  margin: 0;
-  background: #eef4f3;
-  color: #12312e;
-}
+@media (max-width: 620px) {
+  .brand-header {
+    padding: 24px 18px 40px;
+  }
 
-.app {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px 18px 40px;
-}
+  .brand-left {
+    gap: 12px;
+  }
 
-.screen {
-  display: none;
-  position: relative;
-}
+  .capsule-logo {
+    flex-basis: 44px;
+    width: 44px;
+    height: 25px;
+  }
 
-.screen.active {
-  display: block;
-}
+  .header-divider {
+    height: 50px;
+  }
 
-.quit {
-  position: absolute;
-  right: 0;
-  top: 0;
-  border: 0;
-  background: transparent;
-  color: #b3261e;
-  font-weight: bold;
-}
+  .brand-header h1 {
+    font-size: 29px;
+  }
 
-.eyebrow {
-  margin-top: 54px;
-  letter-spacing: 2px;
-  font-size: 12px;
-  color: #087f73;
-  font-weight: bold;
-}
+  .brand-header h2 {
+    font-size: 25px;
+  }
 
-h1 {
-  font-size: 44px;
-  margin: 8px 0;
-}
+  .brand-header p {
+    font-size: 13px;
+  }
 
-.welcome {
-  font-size: 20px;
-  margin-bottom: 30px;
-}
+  .quit-btn {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
 
-.main-card {
-  width: 100%;
-  border: 0;
-  border-radius: 22px;
-  padding: 28px 22px;
-  margin-bottom: 18px;
-  text-align: left;
-  background: #087f73;
-  color: white;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-}
+  .circle-back {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
 
-.main-card.sales {
-  background: #174ea6;
-}
+  .welcome-block h2 {
+    font-size: 37px;
+  }
 
-.main-card span {
-  display: block;
-  font-size: 28px;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
+  .welcome-block p {
+    font-size: 17px;
+  }
 
-.main-card small {
-  font-size: 15px;
-  opacity: 0.9;
-}
+  .home-card-main {
+    grid-template-columns: 96px 1px 1fr;
+    gap: 15px;
+    padding: 24px 19px;
+  }
 
-.offline {
-  text-align: center;
-  color: #5f7370;
-  margin-top: 26px;
-}
+  .home-art {
+    font-size: 58px;
+  }
 
-.back {
-  border: 0;
-  background: transparent;
-  color: #087f73;
-  font-weight: bold;
-  font-size: 16px;
-  padding: 0;
-}
+  .home-art small {
+    font-size: 31px;
+  }
 
-.empty {
-  background: white;
-  border-radius: 20px;
-  padding: 34px 22px;
-  text-align: center;
-  margin-top: 24px;
-}
+  .home-card-main strong {
+    font-size: 27px;
+  }
 
-.primary {
-  border: 0;
-  border-radius: 14px;
-  background: #087f73;
-  color: white;
-  padding: 14px 20px;
-  font-weight: bold;
+  .home-card-main span:last-child {
+    font-size: 15px;
+  }
+
+  .presentation-intro h2 {
+    font-size: 34px;
+  }
+
+  .doctor-art {
+    flex-basis: 92px;
+    width: 92px;
+    height: 92px;
+    font-size: 62px;
+  }
+
+  .module-large {
+    grid-template-columns: 96px 1fr 50px;
+    gap: 15px;
+    padding: 20px 17px;
+  }
+
+  .module-large .vertical-divider {
+    display: none;
+  }
+
+  .module-art,
+  .doctor-avatar {
+    font-size: 62px;
+  }
+
+  .specialty-grid {
+    width: 88px;
+  }
+
+  .specialty-grid span {
+    height: 42px;
+    font-size: 23px;
+  }
+
+  .module-large strong {
+    font-size: 24px;
+  }
+
+  .module-large small {
+    font-size: 14px;
+  }
+
+  .round-arrow {
+    width: 48px;
+    height: 48px;
+  }
 }
