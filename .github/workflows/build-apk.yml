@@ -25,3 +25,4 @@ jobs:
         with:
           name: mr-manager-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
