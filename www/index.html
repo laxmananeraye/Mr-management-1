@@ -1,1 +1,51 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MR Manager</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main class="app">
+    <section id="homeScreen" class="screen active">
+      <button class="quit" onclick="quitApp()">Quit</button>
+      <p class="eyebrow">PHARMACEUTICAL MANAGEMENT SYSTEM</p>
+      <h1>MR Manager</h1>
+      <p class="welcome">Welcome Back</p>
+
+      <button class="main-card" onclick="openScreen('presentationScreen')">
+        <span>Presentation</span>
+        <small>Brand Selector, Division and Doctor-wise</small>
+      </button>
+
+      <button class="main-card sales" onclick="openScreen('salesScreen')">
+        <span>Sales Management</span>
+        <small>Buyers, orders, payments and profit</small>
+      </button>
+
+      <p class="offline">Offline local database and media storage</p>
+    </section>
+
+    <section id="presentationScreen" class="screen">
+      <button class="back" onclick="openScreen('homeScreen')">Back</button>
+      <h2>Presentation</h2>
+      <div class="empty">
+        <p>Brand Selector, Multi Division and Doctor-wise modules will be built here.</p>
+      </div>
+    </section>
+
+    <section id="salesScreen" class="screen">
+      <button class="back" onclick="openScreen('homeScreen')">Back</button>
+      <h2>Sales Management</h2>
+      <div class="empty">
+        <p>No buyers yet.</p>
+        <button class="primary">Create New Buyer</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
