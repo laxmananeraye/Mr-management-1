@@ -1,1 +1,6 @@
 
+{
+  "appId": "com.mrmanager.app",
+  "appName": "MR Manager",
+  "webDir": "www"
+}
