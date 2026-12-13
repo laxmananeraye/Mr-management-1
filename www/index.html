@@ -1,48 +1,60 @@
-name: Build MR Manager APK
+<label for="drugName">Drug Name</label>
+          <input id="drugName" class="form-input" type="text" placeholder="Example: Paracetamol">
 
-"on":
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+          <div class="price-grid">
+            <div>
+              <label for="sellingPrice">Selling Price per pack</label>
+              <input id="sellingPrice" class="form-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="100">
+            </div>
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+            <div>
+              <label for="actualPrice">Actual Price per pack</label>
+              <input id="actualPrice" class="form-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="70">
+            </div>
+          </div>
+        </div>
 
-    steps:
-      - name: Download code
-        uses: actions/checkout@v4
+        <label for="mediaNote">Note</label>
+        <textarea id="mediaNote" class="form-input" rows="3" placeholder="Optional note"></textarea>
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
+        <button id="saveMediaBtn" class="primary save-button" type="submit">Save</button>
+      </form>
+    </section>
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
+    <section id="placeholderScreen" class="screen">
+      <header class="hero">
+        <button class="back" onclick="openScreen('presentationScreen')">← Back</button>
+        <h2 id="placeholderTitle">Module</h2>
+        <p>Coming in the next phase.</p>
+      </header>
 
-      - name: Install packages
-        run: npm install
+      <div class="empty">
+        <div class="empty-icon">✨</div>
+        <p id="placeholderMessage"></p>
+      </div>
+    </section>
 
-      - name: Add Android project
-        run: npx cap add android
+    <section id="salesScreen" class="screen">
+      <header class="hero teal">
+        <button class="back" onclick="openScreen('homeScreen')">← Back</button>
+        <h2>🧾 Sales Management</h2>
+        <p>Buyers, orders, payments and profit.</p>
+      </header>
 
-      - name: Sync app files
-        run: npx cap sync android
+      <div class="empty">
+        <div class="empty-icon">🧾</div>
+        <p>No buyers yet.</p>
+        <button class="primary" onclick="showToast('Buyer module will be built in Phase 4.')">
+          Create New Buyer
+        </button>
+      </div>
+    </section>
 
-      - name: Build debug APK
-        run: |
-          chmod +x android/gradlew
-          cd android
-          ./gradlew assembleDebug
+  </main>
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: mr-manager-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+  <div id="toast" class="toast"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
