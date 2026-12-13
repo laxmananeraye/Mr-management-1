@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "description": "Offline pharmaceutical presentation and sales management app for medical representatives.",
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  },
+  "name": "mr-manager",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "version": "1.0.0"
+}
