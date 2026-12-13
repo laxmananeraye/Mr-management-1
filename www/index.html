@@ -1,1 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#00308f">
+  <title>MR Manager</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main class="app">
 
+    <!-- HOME -->
+    <section id="homeScreen" class="screen active">
+      <header class="brand-header">
+        <div class="brand-left">
+          <span class="capsule-logo"></span>
+          <span class="header-divider"></span>
+          <div>
+            <h1>MR Manager</h1>
+            <p>Pharmaceutical Management System</p>
+          </div>
+        </div>
+        <button class="quit-btn" onclick="quitApp()">⏻ Quit</button>
+      </header>
+
+      <div class="welcome-block">
+        <h2>Welcome Back!</h2>
+        <p>What would you like to do today?</p>
+        <span class="curve-line"></span>
+      </div>
+
+      <article class="home-action-card presentation" onclick="openPresentationHome()">
+        <div class="home-card-main">
+          <div class="home-art">📊<small>👥</small></div>
+          <span class="vertical-divider"></span>
+          <span class="home-card-copy">
+            <strong>Presentation</strong>
+            Present pharmaceutical products and medicines to doctors.
+          </span>
+        </div>
+        <div class="open-strip">
+          <span class="open-pill">▶ Open Presentation <b>›</b></span>
+        </div>
+      </article>
+
+      <article class="home-action-card sales" onclick="openSales()">
+        <div class="home-card-main">
+          <div class="home-art">📈<small>🪙</small></div>
+          <span class="vertical-divider"></span>
+          <span class="home-card-copy">
+            <strong>Sales Management</strong>
+            Manage medicine sales, payments and outstanding balances.
+          </span>
+        </div>
+        <div class="open-strip">
+          <span class="open-pill">📈 Open Sales Management <b>›</b></span>
+        </div>
+      </article>
+
+      <p class="offline">Offline local database and media storage</p>
+    </section>
+
+    <!-- PRESENTATION HOME -->
+    <section id="presentationScreen" class="screen">
+      <header class="brand-header">
+        <div class="brand-left">
+          <span class="capsule-logo"></span>
+          <span class="header-divider"></span>
+          <div>
+            <h2>PRESENTATION</h2>
+            <p>Pharmaceutical Product Presentation</p>
+          </div>
+        </div>
+        <button class="circle-back" onclick="openScreen('homeScreen')">←</button>
+      </header>
+
+      <div class="presentation-intro">
+        <div>
+          <h2>Present your brands</h2>
+          <p>Select your presentation module and start presenting.</p>
+          <span class="curve-line left"></span>
+        </div>
+        <div class="doctor-art">🧑‍⚕️</div>
+      </div>
+
+      <button class="module-large brand" onclick="openBrandSelector()">
+        <span class="module-art">📁<span class="play-badge">▶</span></span>
+        <span class="vertical-divider soft"></span>
+        <span class="module-copy">
+          <strong>Brand Selector</strong>
+          <small>Browse all added brand images and videos. Select media and start presentation.</small>
+        </span>
+        <span class="round-arrow">›</span>
+      </button>
+
+      <button class="module-large division" onclick="openDivisions()">
+        <span class="specialty-grid">
+          <span class="red">❤️</span><span class="blue">🫁</span>
+          <span class="orange">🧠</span><span class="green">🦴</span>
+        </span>
+        <span class="vertical-divider soft"></span>
+        <span class="module-copy">
+          <strong>Multi Division Module</strong>
+          <small>Cardiology, Neurology, Gynaecology and other divisions.</small>
+        </span>
+        <span class="round-arrow">›</span>
+      </button>
+
+      <button class="module-large doctor" onclick="openDoctors()">
+        <span class="doctor-avatar">🧑‍⚕️<span class="plus-badge">+</span></span>
+        <span class="vertical-divider soft"></span>
+        <span class="module-copy">
+          <strong>Doctor-wise Module</strong>
+          <small>Doctor-specific folders containing selected brands and presentations.</small>
+        </span>
+        <span class="round-arrow">›</span>
+      </button>
+
+      <nav class="bottom-nav">
+        <button class="active" onclick="openPresentationHome()"><span>🖥️</span>Presentation</button>
+        <button onclick="openSettings()"><span>⚙️</span>Settings</button>
+      </nav>
+    </section>
+
+    <!-- BRAND SELECTOR -->
+    <section id="brandSelectorScreen" class="screen with-action-bar">
+      <header class="hero">
+        <button class="back" onclick="openPresentationHome()">← Back</button>
+        <div class="hero-row">
+          <div>
+            <h2>Brand Selector</h2>
+            <p>Select images or videos for presentation.</p>
+          </div>
+          <button class="hero-action" onclick="openEffectPicker('brand')">✨ Effect</button>
+        </div>
+      </header>
+
+      <div id="brandTabs" class="tabs"></div>
+      <input id="brandSearch" class="search-input" type="search" placeholder="Search brand, drug or note" oninput="renderBrandSelector()">
+      <div id="brandGrid" class="select-grid"></div>
+
+      <div class="action-bar">
+        <div>
+          <strong id="brandSelectedCount">0 selected</strong>
+          <small>Tap cards to select</small>
+        </div>
+        <button class="primary" onclick="startBrandPresentation()">▶ Start Presentation</button>
+      </div>
+    </section>
+
+    <!-- DIVISIONS -->
+    <section id="divisionScreen" class="screen">
+      <header class="hero green">
+        <button class="back" onclick="openPresentationHome()">← Back</button>
+        <h2>Multi Division</h2>
+        <p>Create divisions and assign presentation media.</p>
+      </header>
+
+      <button class="primary add-media green-btn" onclick="openOwnerForm('division')">+ Create Division</button>
+      <input id="divisionSearch" class="search-input" type="search" placeholder="Search division" oninput="renderDivisions()">
+      <div id="divisionList"></div>
+
+      <nav class="bottom-nav">
+        <button class="active" onclick="openPresentationHome()"><span>🖥️</span>Presentation</button>
+        <button onclick="openSettings()"><span>⚙️</span>Settings</button>
+      </nav>
+    </section>
+
+    <!-- DOCTORS -->
+    <section id="doctorScreen" class="screen">
+      <header class="hero purple">
+        <button class="back" onclick="openPresentationHome()">← Back</button>
+        <h2>Doctor-wise</h2>
+        <p>Create doctor folders with selected brands.</p>
+      </header>
+
+      <button class="primary add-media purple-btn" onclick="openOwnerForm('doctor')">+ Add Doctor</button>
+      <input id="doctorSearch" class="search-input" type="search" placeholder="Search doctor, speciality or clinic" oninput="renderDoctors()">
+      <div id="doctorList"></div>
+
+      <nav class="bottom-nav">
+        <button class="active" onclick="openPresentationHome()"><span>🖥️</span>Presentation</button>
+        <button onclick="openSettings()"><span>⚙️</span>Settings</button>
+      </nav>
+    </section>
+
+    <!-- OWNER FORM: DIVISION / DOCTOR -->
+    <section id="ownerFormScreen" class="screen">
+      <header class="hero purple">
+        <button class="back" onclick="backFromOwnerForm()">← Back</button>
+        <h2 id="ownerFormTitle">Create Division</h2>
+        <p id="ownerFormSubtitle">Add details and save.</p>
+      </header>
+
+      <form id="ownerForm" class="form-card" onsubmit="saveOwner(event)">
+        <label id="ownerNameLabel" for="ownerName">Division Name</label>
+        <input id="ownerName" class="form-input" type="text" placeholder="Example: Cardiology">
+
+        <div id="doctorFields">
+          <label for="doctorSpeciality">Speciality</label>
+          <input id="doctorSpeciality" class="form-input" type="text" placeholder="Example: Physician">
+
+          <label for="doctorClinic">Clinic / Hospital</label>
+          <input id="doctorClinic" class="form-input" type="text" placeholder="Clinic or hospital name">
+
+          <label for="doctorLocation">Location</label>
+          <input id="doctorLocation" class="form-input" type="text" placeholder="Area or city">
+        </div>
+
+        <label for="ownerEffect">Transition Effect</label>
+        <select id="ownerEffect" class="form-input">
+          <option value="slide">Slide</option>
+          <option value="fade">Fade</option>
+          <option value="zoom">Zoom In / Out</option>
+          <option value="curl">Page Curl</option>
+          <option value="none">No Effect</option>
+        </select>
+
+        <button id="ownerSaveBtn" class="primary save-button" type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- MANAGE IMAGES -->
+    <section id="manageImagesScreen" class="screen with-action-bar">
+      <header class="hero">
+        <button class="back" onclick="backFromManageImages()">← Back</button>
+        <h2 id="manageTitle">Manage Images</h2>
+        <p>Select media and arrange presentation order.</p>
+      </header>
+
+      <h3 class="section-title">Selected Order</h3>
+      <p class="section-help">Drag the handle, or use ↑ ↓ buttons, to change order.</p>
+      <div id="selectedOrderList"></div>
+
+      <h3 class="section-title">Media Library</h3>
+      <div id="manageTabs" class="tabs"></div>
+      <input id="manageSearch" class="search-input" type="search" placeholder="Search media" oninput="renderManageImages()">
+      <div id="manageGrid" class="select-grid"></div>
+
+      <div class="action-bar">
+        <div>
+          <strong id="manageSelectedCount">0 selected</strong>
+          <small>Order is presentation order</small>
+        </div>
+        <button class="primary" onclick="saveAssignments()">Save Images</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsScreen" class="screen">
+      <header class="hero">
+        <button class="back" onclick="openPresentationHome()">← Back</button>
+        <h2>⚙️ Settings</h2>
+        <p>Media Library</p>
+      </header>
+
+      <button class="folder-card blue" onclick="openCategory('single')">
+        <span class="icon-circle blue">💊</span>
+        <span class="card-text"><strong>Single Brand Images</strong><small id="count-single">0 items</small></span>
+        <span class="chevron">›</span>
+      </button>
+
+      <button class="folder-card teal" onclick="openCategory('multi')">
+        <span class="icon-circle teal">🖼️</span>
+        <span class="card-text"><strong>Multi Brand Images</strong><small id="count-multi">0 items</small></span>
+        <span class="chevron">›</span>
+      </button>
+
+      <button class="folder-card orange" onclick="openCategory('mobile')">
+        <span class="icon-circle orange">📱</span>
+        <span class="card-text"><strong>Mobile Brand Images</strong><small id="count-mobile">0 items</small></span>
+        <span class="chevron">›</span>
+      </button>
+
+      <button class="folder-card purple" onclick="openCategory('video')">
+        <span class="icon-circle purple">🎬</span>
+        <span class="card-text"><strong>Short Videos</strong><small id="count-video">0 items</small></span>
+        <span class="chevron">›</span>
+      </button>
+
+      <div class="backup-card">
+        <h3>Backup & Restore</h3>
+        <p>Save one backup file containing media, divisions, doctors, buyers, incoming parcels and payments.</p>
+        <div class="two-buttons">
+          <button class="primary" onclick="exportBackup()">⬇ Export Backup</button>
+          <label class="secondary file-button" for="restoreFile">⬆ Restore Backup</label>
+          <input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)">
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button onclick="openPresentationHome()"><span>🖥️</span>Presentation</button>
+        <button class="active" onclick="openSettings()"><span>⚙️</span>Settings</button>
+      </nav>
+    </section>
+
+    <!-- MEDIA LIST -->
+    <section id="mediaListScreen" class="screen">
+      <header class="hero">
+        <button class="back" onclick="openSettings()">← Back</button>
+        <h2 id="mediaTitle">Single Brand Images</h2>
+        <p>Manage your media library.</p>
+      </header>
+
+      <button id="addMediaBtn" class="primary add-media" onclick="openMediaForm()">+ Add Image</button>
+      <input id="mediaSearch" class="search-input" type="search" placeholder="Search brand or drug name" oninput="renderMediaList()">
+      <div id="mediaList"></div>
+    </section>
+
+    <!-- MEDIA FORM -->
+    <section id="mediaFormScreen" class="screen">
+      <header class="hero purple">
+        <button class="back" onclick="backToMediaList()">← Back</button>
+        <h2 id="formTitle">Add Image</h2>
+        <p>Add media to your offline library.</p>
+      </header>
+
+      <form id="mediaForm" class="form-card" onsubmit="saveMedia(event)">
+        <div id="filePreview" class="file-preview"><span>No file selected</span></div>
+
+        <label id="fileLabel" for="mediaFile">Upload Image</label>
+        <input id="mediaFile" class="form-input" type="file" accept="image/*" onchange="handleFileChange(event)">
+
+        <div id="singleFields">
+          <label for="brandName">Brand Name</label>
+          <input id="brandName" class="form-input" type="text" placeholder="Example: PCM 500">
+
+          <label for="drugName">Drug Name</label>
+          <input id="drugName" class="form-input" type="text" placeholder="Example: Paracetamol">
+
+          <div class="price-grid">
+            <div>
+              <label for="sellingPrice">Selling Price per pack</label>
+              <input id="sellingPrice" class="form-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="100">
+            </div>
+            <div>
+              <label for="actualPrice">Actual Price per pack</label>
+              <input id="actualPrice" class="form-input" type="number" min="0" step="0.01" inputmode="decimal" placeholder="70">
+            </div>
+          </div>
+          <p class="form-help">Actual Price is your purchase/cost price per pack. It is used to calculate profit.</p>
+        </div>
+
+        <label for="mediaNote">Note</label>
+        <textarea id="mediaNote" class="form-input" rows="3" placeholder="Optional note"></textarea>
+
+        <button id="saveMediaBtn" class="primary save-button" type="submit">Save</button>
+      </form>
+    </section>
+
+    <!-- SALES -->
+    <section id="salesScreen" class="screen">
+      <header class="hero teal">
+        <button class="back" onclick="openScreen('homeScreen')">← Back</button>
+        <h2>🧾 Sales Management</h2>
+        <p>Buyers, incoming parcels, payments and profit.</p>
+      </header>
+
+      <div id="salesSummary" class="summary-grid"></div>
+
+      <button class="primary add-media teal-btn" onclick="openBuyerForm()">+ Create New Buyer</button>
+      <input id="buyerSearch" class="search-input" type="search" placeholder="Search buyer or mobile" oninput="renderBuyers()">
+      <div id="buyerList"></div>
+    </section>
+
+    <!-- BUYER FORM -->
+    <section id="buyerFormScreen" class="screen">
+      <header class="hero teal">
+        <button class="back" onclick="backFromBuyerForm()">← Back</button>
+        <h2 id="buyerFormTitle">Create New Buyer</h2>
+        <p>Each buyer has a separate ledger.</p>
+      </header>
+
+      <form id="buyerForm" class="form-card" onsubmit="saveBuyer(event)">
+        <label for="buyerName">Buyer Name</label>
+        <input id="buyerName" class="form-input" type="text" placeholder="Buyer or shop name">
+
+        <label for="buyerMobile">Mobile Number</label>
+        <input id="buyerMobile" class="form-input" type="tel" placeholder="Mobile number">
+
+        <label for="buyerAddress">Address</label>
+        <textarea id="buyerAddress" class="form-input" rows="3" placeholder="Address"></textarea>
+
+        <label for="buyerNotes">Notes</label>
+        <textarea id="buyerNotes" class="form-input" rows="3" placeholder="Optional notes"></textarea>
+
+        <button id="buyerSaveBtn" class="primary save-button" type="submit">Save Buyer</button>
+      </form>
+    </section>
+
+    <!-- BUYER DETAIL -->
+    <section id="buyerDetailScreen" class="screen">
+      <header class="hero teal">
+        <button class="back" onclick="openSales()">← Back</button>
+        <div class="hero-row">
+          <div>
+            <h2 id="buyerDetailName">Buyer</h2>
+            <p id="buyerDetailMeta"></p>
+          </div>
+          <button class="hero-action" onclick="openBuyerForm(currentBuyerId)">✏️ Edit</button>
+        </div>
+      </header>
+
+      <div id="buyerSummary" class="summary-grid"></div>
+
+      <div class="two-buttons">
+        <button class="primary teal-btn" onclick="openParcelForm()">+ Add Incoming</button>
+        <button class="primary purple-btn" onclick="openPaymentForm()">+ Add Received</button>
+      </div>
+
+      <h3 class="section-title">Ledger History</h3>
+      <div id="buyerHistory"></div>
+
+      <button class="danger-outline" onclick="deleteCurrentBuyer()">Delete Buyer</button>
+    </section>
+
+    <!-- ADD INCOMING -->
+    <section id="parcelFormScreen" class="screen">
+      <header class="hero teal">
+        <button class="back" onclick="openBuyerDetail(currentBuyerId)">← Back</button>
+        <h2 id="parcelFormTitle">Add Incoming</h2>
+        <p>Prices are fetched automatically from Single Brand Images.</p>
+      </header>
+
+      <form id="parcelForm" class="form-card" onsubmit="saveParcel(event)">
+        <label for="parcelDate">Date</label>
+        <input id="parcelDate" class="form-input" type="date">
+
+        <div id="parcelLines"></div>
+
+        <button class="secondary full" type="button" onclick="addParcelLine()">+ Add Medicine</button>
+
+        <div id="parcelTotals" class="totals-box"></div>
+
+        <button id="parcelSaveBtn" class="primary save-button" type="submit">Save Incoming</button>
+      </form>
+    </section>
+
+    <!-- ADD RECEIVED -->
+    <section id="paymentFormScreen" class="screen">
+      <header class="hero purple">
+        <button class="back" onclick="openBuyerDetail(currentBuyerId)">← Back</button>
+        <h2 id="paymentFormTitle">Add Received</h2>
+        <p>Payment reduces outstanding. It does not change profit.</p>
+      </header>
+
+      <form id="paymentForm" class="form-card" onsubmit="savePayment(event)">
+        <label for="paymentDate">Date</label>
+        <input id="paymentDate" class="form-input" type="date">
+
+        <label for="paymentAmount">Amount Received</label>
+        <input id="paymentAmount" class="form-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0">
+
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" class="form-input">
+          <option>Cash</option>
+          <option>UPI</option>
+          <option>Bank Transfer</option>
+          <option>Cheque</option>
+          <option>Other</option>
+        </select>
+
+        <label for="paymentNote">Note</label>
+        <textarea id="paymentNote" class="form-input" rows="3" placeholder="Optional note"></textarea>
+
+        <button id="paymentSaveBtn" class="primary save-button" type="submit">Save Received</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- PRESENTATION VIEWER -->
+  <section id="viewerScreen" class="viewer" aria-hidden="true">
+    <div class="viewer-top">
+      <button class="viewer-btn" onclick="closeViewer()">✕</button>
+      <div>
+        <strong id="viewerTitle">Presentation</strong>
+        <small id="viewerCounter">0 / 0</small>
+      </div>
+      <button class="viewer-btn" onclick="toggleViewerFullscreen()">⛶</button>
+    </div>
+
+    <div id="viewerStage" class="viewer-stage"></div>
+
+    <button class="viewer-arrow left" onclick="moveViewer(-1)">‹</button>
+    <button class="viewer-arrow right" onclick="moveViewer(1)">›</button>
+
+    <div id="viewerCaption" class="viewer-caption"></div>
+  </section>
+
+  <!-- EFFECT PICKER -->
+  <div id="effectModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Select Effect</h3>
+        <button class="icon-btn" onclick="closeEffectPicker()">✕</button>
+      </div>
+      <div id="effectOptions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
