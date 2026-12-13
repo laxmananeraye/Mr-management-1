@@ -1,51 +1,48 @@
+name: Build MR Manager APK
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MR Manager</title>
-  <link rel="stylesheet" href="css/app.css">
-</head>
-<body>
-  <main class="app">
-    <section id="homeScreen" class="screen active">
-      <button class="quit" onclick="quitApp()">Quit</button>
-      <p class="eyebrow">PHARMACEUTICAL MANAGEMENT SYSTEM</p>
-      <h1>MR Manager</h1>
-      <p class="welcome">Welcome Back</p>
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
-      <button class="main-card" onclick="openScreen('presentationScreen')">
-        <span>Presentation</span>
-        <small>Brand Selector, Division and Doctor-wise</small>
-      </button>
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-      <button class="main-card sales" onclick="openScreen('salesScreen')">
-        <span>Sales Management</span>
-        <small>Buyers, orders, payments and profit</small>
-      </button>
+    steps:
+      - name: Download code
+        uses: actions/checkout@v4
 
-      <p class="offline">Offline local database and media storage</p>
-    </section>
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
-    <section id="presentationScreen" class="screen">
-      <button class="back" onclick="openScreen('homeScreen')">Back</button>
-      <h2>Presentation</h2>
-      <div class="empty">
-        <p>Brand Selector, Multi Division and Doctor-wise modules will be built here.</p>
-      </div>
-    </section>
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
 
-    <section id="salesScreen" class="screen">
-      <button class="back" onclick="openScreen('homeScreen')">Back</button>
-      <h2>Sales Management</h2>
-      <div class="empty">
-        <p>No buyers yet.</p>
-        <button class="primary">Create New Buyer</button>
-      </div>
-    </section>
-  </main>
+      - name: Install packages
+        run: npm install
 
-  <script src="js/app.js"></script>
-</body>
-</html>
+      - name: Add Android project
+        run: npx cap add android
+
+      - name: Sync app files
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mr-manager-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
